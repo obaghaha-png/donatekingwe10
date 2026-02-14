@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Support - KING WE10</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#001f3f,#003366,#000814);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  overflow:hidden;
+}
+
+/* Neon Background */
+body::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:repeating-linear-gradient(
+    45deg,
+    rgba(0,255,255,0.05) 0px,
+    rgba(0,255,255,0.05) 2px,
+    transparent 2px,
+    transparent 20px
+  );
+  animation:moveBg 10s linear infinite;
+}
+
+@keyframes moveBg{
+  from{transform:translate(-10%,-10%)}
+  to{transform:translate(10%,10%)}
+}
+
+.card{
+  position:relative;
+  background:rgba(0,0,40,0.95);
+  padding:40px 25px;
+  border-radius:20px;
+  text-align:center;
+  width:90%;
+  max-width:500px;
+  box-shadow:0 0 30px cyan;
+  border:1px solid cyan;
+  z-index:2;
+}
+
+h1{
+  font-size:22px;
+  margin-bottom:20px;
+  color:cyan;
+  text-shadow:0 0 8px cyan;
+}
+
+p{
+  font-size:13px;
+  margin-bottom:20px;
+  opacity:0.9;
+}
+
+/* Tombol umum */
+.btn{
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:12px 0;
+  background:transparent;
+  border:2px solid cyan;
+  color:cyan;
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:10px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+  font-size:14px;
+  text-align:center;
+}
+
+.btn:hover{
+  background:cyan;
+  color:black;
+  box-shadow:0 0 15px cyan;
+  transform:scale(1.05);
+}
+
+/* Tombol DONATE utama */
+.btn-primary{
+  border:2px solid #ff0050;
+  color:#ff0050;
+  box-shadow:0 0 12px rgba(255,0,80,0.7);
+}
+
+.btn-primary:hover{
+  background:#ff0050;
+  color:white;
+  box-shadow:0 0 25px #ff0050;
+  transform:scale(1.07);
+}
+
+.payment-box{
+  background:rgba(0,0,0,0.6);
+  padding:15px;
+  border-radius:10px;
+  margin:15px 0;
+  border:1px solid rgba(0,255,255,0.5);
+}
+
+.payment-box:hover{
+  box-shadow:0 0 10px cyan;
+}
+
+.konfirmasi-text{
+  margin-top:20px;
+  font-size:13px;
+  color:#00f2ea;
+  text-shadow:0 0 6px #00f2ea;
+}
+
+.tiktok-btn{
+  display:block;
+  margin-top:12px;
+  padding:12px;
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:10px;
+  background:linear-gradient(90deg,#00f2ea,#ff0050);
+  color:white;
+  box-shadow:0 0 15px rgba(255,0,80,0.6);
+  transition:0.3s;
+}
+
+.tiktok-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 25px #ff0050,0 0 25px #00f2ea;
+}
+
+.footer{
+  margin-top:20px;
+  font-size:11px;
+  opacity:0.7;
+}
+
+.hidden{
+  display:none;
+}
+
+.toast{
+  position:fixed;
+  bottom:25px;
+  background:cyan;
+  color:black;
+  padding:10px 20px;
+  border-radius:8px;
+  font-weight:bold;
+  opacity:0;
+  transition:0.4s;
+}
+.toast.show{
+  opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div class="card" id="homePage">
+  <h1>⚽ FOOTBALL SUPPORT</h1>
+  <p>Dukung komunitas & turnamen kami seperti di eFootball!</p>
+
+  <button class="btn btn-primary" onclick="showDonate()">
+    ⚡ DONATE NOW
+  </button>
+
+  <a href="https://chat.whatsapp.com/KB4FavV7uMpBSLSPZaWdW5" class="btn" target="_blank">
+    👥 JOIN WHATSAPP GROUP
+  </a>
+
+  <a href="https://wa.me/6285697054627" class="btn" target="_blank">
+    💬 ADMIN CONTACT
+  </a>
+
+  <div class="footer">
+    © 2026 Football Gaming Community
+  </div>
+</div>
+
+<!-- DONATE -->
+<div class="card hidden" id="donatePage">
+  <h1>⚡ PILIH METODE DONASI</h1>
+
+  <div class="payment-box">
+    💳 DANA : <b id="dana">085697054627</b>
+    <button class="btn" onclick="copyNumber('dana')">SALIN NOMOR</button>
+  </div>
+
+  <div class="payment-box">
+    💰 GOPAY : <b id="gopay">085697054627</b>
+    <button class="btn" onclick="copyNumber('gopay')">SALIN NOMOR</button>
+  </div>
+
+  <div class="payment-box">
+    🏦 SEABANK : <b id="seabank">901786530021</b>
+    <button class="btn" onclick="copyNumber('seabank')">SALIN NOMOR</button>
+  </div>
+
+  <p class="konfirmasi-text">
+    Mohon konfirmasi donasi ke akun ini 👇
+  </p>
+
+  <a href="https://www.tiktok.com/@miftahh85" target="_blank" class="tiktok-btn">
+    🎵 Kunjungi Profil TikTok
+  </a>
+
+  <button class="btn" onclick="backHome()">⬅ Kembali</button>
+</div>
+
+<div class="toast" id="toast">Nomor berhasil disalin ✅</div>
+
+<script>
+function showDonate(){
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("donatePage").classList.remove("hidden");
+}
+
+function backHome(){
+  document.getElementById("donatePage").classList.add("hidden");
+  document.getElementById("homePage").classList.remove("hidden");
+}
+
+function copyNumber(id){
+  var text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text);
+
+  var toast = document.getElementById("toast");
+  toast.classList.add("show");
+
+  setTimeout(function(){
+    toast.classList.remove("show");
+  },2000);
+}
+</script>
+
+</body>
+</html>
